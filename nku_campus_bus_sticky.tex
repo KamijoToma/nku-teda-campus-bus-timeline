@@ -1,0 +1,141 @@
+\documentclass[10pt]{ctexart}
+\usepackage[
+  paperwidth=148mm,
+  paperheight=105mm,
+  margin=3mm
+]{geometry}
+\usepackage{xcolor}
+\usepackage{fontspec}
+
+\IfFontExistsTF{Microsoft YaHei}{
+  \setCJKmainfont{Microsoft YaHei}
+}{
+  \setCJKmainfont{SimSun}
+}
+\IfFontExistsTF{Arial}{
+  \setmainfont{Arial}
+}{}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{0.94}
+
+\definecolor{nkuBlue}{HTML}{123C69}
+\definecolor{deepBlue}{HTML}{0A2945}
+\definecolor{paper}{HTML}{FBFAF5}
+\definecolor{cardBg}{HTML}{F3F6F7}
+\definecolor{lineGray}{HTML}{B9C0C7}
+\definecolor{workBg}{HTML}{E8F3FF}
+\definecolor{holidayBg}{HTML}{FFF0D6}
+\definecolor{commonBg}{HTML}{E8F7EC}
+
+\newcommand{\timechip}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{1.15pt}%
+  \colorbox{white}{\textbf{\fontsize{8.6pt}{9pt}\selectfont #1}}%
+  \endgroup\hspace{0.7mm}\allowbreak
+}
+
+\newcommand{\pairchip}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{1pt}%
+  \colorbox{white}{\textbf{\fontsize{7.2pt}{7.8pt}\selectfont #1}}%
+  \endgroup\hspace{0.45mm}\allowbreak
+}
+
+\newcommand{\band}[3]{%
+  \begingroup
+  \setlength{\fboxsep}{1.35mm}%
+  \colorbox{#1}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\fontsize{6.8pt}{7.3pt}\selectfont\bfseries\mbox{#2}}\quad #3%
+    }%
+  }%
+  \endgroup\par\vspace{0.8mm}
+}
+
+\newcommand{\commonline}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{1mm}%
+  \colorbox{commonBg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \fontsize{6.6pt}{7pt}\selectfont\color{deepBlue}\textbf{共通班次：}#1%
+    }%
+  }%
+  \endgroup
+}
+
+\newcommand{\routecard}[5]{%
+  \fcolorbox{lineGray}{cardBg}{%
+    \begin{minipage}[t][39.5mm][t]{0.47\linewidth}
+      \colorbox{nkuBlue}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+          \centering\bfseries\color{white}\fontsize{12pt}{12.5pt}\selectfont #1%
+        }%
+      }%
+      \vspace{0.8mm}
+      {\fontsize{6.9pt}{7.3pt}\selectfont\textbf{上车点：}#2\par}
+      \vspace{0.8mm}
+      #3
+      #4
+      \vfill
+      #5
+    \end{minipage}%
+  }%
+}
+
+\begin{document}
+\pagecolor{paper}
+
+{\fontsize{17pt}{18pt}\selectfont\bfseries 南开校区班车便签}
+\hfill
+{\fontsize{7.3pt}{8pt}\selectfont A6 横向 \quad 工作日 / 公休节假日}
+
+\vspace{1.6mm}
+
+\routecard
+  {泰达 $\rightarrow$ 八里台}
+  {泰达钟楼}
+  {\band{workBg}{工作日}{\timechip{06:30}\timechip{10:00}\timechip{12:30}\timechip{16:30}\timechip{18:00}}}
+  {\band{holidayBg}{节假日}{\timechip{06:30}}}
+  {\commonline{\timechip{06:30}}}
+\hfill
+\routecard
+  {八里台 $\rightarrow$ 泰达}
+  {A 西门二道岗西区公寓前；B 游泳馆东侧停车场}
+  {\band{workBg}{工作日}{\pairchip{06:25A/06:30B}\pairchip{07:50A/08:00B}\pairchip{10:00A/10:10B}\pairchip{12:30A/12:40B}\pairchip{17:20A/17:30B}}}
+  {\band{holidayBg}{节假日}{\pairchip{17:20A/17:30B}}}
+  {\commonline{\pairchip{17:20A/17:30B}}}
+
+\vspace{1.8mm}
+
+\routecard
+  {泰达 $\rightarrow$ 津南}
+  {泰达钟楼}
+  {\band{workBg}{工作日}{\timechip{06:30}\timechip{08:30}\timechip{12:30}\timechip{17:00}}}
+  {\band{holidayBg}{节假日}{\timechip{08:00}\timechip{11:00}\timechip{15:00}\timechip{17:00}}}
+  {\commonline{\timechip{17:00}}}
+\hfill
+\routecard
+  {津南 $\rightarrow$ 泰达}
+  {津南梨树园}
+  {\band{workBg}{工作日}{\timechip{06:30}\timechip{08:30}\timechip{12:30}\timechip{18:00}}}
+  {\band{holidayBg}{节假日}{\timechip{08:00}\timechip{11:00}\timechip{15:00}\timechip{18:00}}}
+  {\commonline{\timechip{18:00}}}
+
+\vspace{1.3mm}
+
+\begingroup
+\setlength{\fboxsep}{1.35mm}
+\colorbox{deepBlue}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{6.7pt}{7.2pt}\selectfont\color{white}
+    \textbf{读法：}八里台 A/B 为同一班次的两个上车点，B 点通常晚 5--10 分钟。
+    \hfill
+    \textbf{打印：}100\% 比例，裁成 A6 便签。
+  }%
+}
+\endgroup
+
+\end{document}
